@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile PDF Builder</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- jsPDF library for generating PDFs in the browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Profile PDF Builder</h1>
+    <p>Fill in your details and generate a profile PDF instantly.</p>
+  </header>
+
+  <main class="container">
+    <!-- ===== FORM ===== -->
+    <section class="card form-card">
+      <form id="profileForm" novalidate>
+        <h2>Personal Details</h2>
+
+        <div class="photo-row">
+          <div class="photo-preview" id="photoPreview">
+            <span>No photo</span>
+          </div>
+          <label class="file-btn">
+            Upload Photo
+            <input type="file" id="photo" accept="image/*" hidden />
+          </label>
+        </div>
+
+        <div class="grid">
+          <div class="field">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g. Priya Sharma" required />
+          </div>
+          <div class="field">
+            <label for="title">Job Title / Profession</label>
+            <input type="text" id="title" placeholder="e.g. Web Developer" />
+          </div>
+          <div class="field">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="you@example.com" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" />
+          </div>
+          <div class="field">
+            <label for="dob">Date of Birth</label>
+            <input type="date" id="dob" />
+          </div>
+          <div class="field">
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="">Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="address">Address</label>
+            <input type="text" id="address" placeholder="City, State, Country" />
+          </div>
+          <div class="field full">
+            <label for="website">Website / LinkedIn</label>
+            <input type="url" id="website" placeholder="https://linkedin.com/in/yourname" />
+          </div>
+        </div>
+
+        <h2>About</h2>
+        <div class="field full">
+          <label for="bio">Short Bio</label>
+          <textarea id="bio" rows="4" placeholder="Tell something about yourself..."></textarea>
+        </div>
+
+        <h2>Skills</h2>
+        <div class="field full">
+          <label for="skills">Skills (comma separated)</label>
+          <input type="text" id="skills" placeholder="HTML, CSS, JavaScript, Teamwork" />
+        </div>
+
+        <h2>Education</h2>
+        <div id="educationList" class="dynamic-list"></div>
+        <button type="button" class="btn ghost" id="addEducation">+ Add Education</button>
+
+        <h2>Experience</h2>
+        <div id="experienceList" class="dynamic-list"></div>
+        <button type="button" class="btn ghost" id="addExperience">+ Add Experience</button>
+
+        <div class="actions">
+          <button type="submit" class="btn primary">Generate PDF</button>
+          <button type="button" class="btn" id="downloadBtn" disabled>Download PDF</button>
+          <button type="reset" class="btn danger" id="resetBtn">Reset</button>
+        </div>
+        <p class="error" id="errorMsg"></p>
+      </form>
+    </section>
+
+    <!-- ===== PDF PREVIEW ===== -->
+    <section class="card preview-card">
+      <h2>PDF Preview</h2>
+      <div class="preview-box">
+        <p class="placeholder" id="placeholder">Your PDF will appear here after you click <b>Generate PDF</b>.</p>
+        <iframe id="pdfFrame" title="PDF preview"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <!-- Templates for repeating entries -->
+  <template id="educationTemplate">
+    <div class="entry">
+      <input type="text" class="edu-degree" placeholder="Degree / Course (e.g. B.Sc Computer Science)" />
+      <input type="text" class="edu-school" placeholder="School / College" />
+      <input type="text" class="edu-year" placeholder="Year (e.g. 2020 - 2023)" />
+      <button type="button" class="remove" title="Remove">✕</button>
+    </div>
+  </template>
+
+  <template id="experienceTemplate">
+    <div class="entry">
+      <input type="text" class="exp-role" placeholder="Role (e.g. Frontend Developer)" />
+      <input type="text" class="exp-company" placeholder="Company" />
+      <input type="text" class="exp-year" placeholder="Duration (e.g. 2023 - Present)" />
+      <textarea class="exp-desc" rows="2" placeholder="What did you do there?"></textarea>
+      <button type="button" class="remove" title="Remove">✕</button>
+    </div>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
